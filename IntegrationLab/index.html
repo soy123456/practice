@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Student Information</title>
+</head>
+
+<body>
+
+<h2>Student Information System</h2>
+
+<button onclick="loadData()">Load Students</button>
+
+<ul id="studentList"></ul>
+
+<script>
+
+function loadData(){
+
+fetch("students.json")
+.then(response => response.json())
+.then(data => {
+
+let list = document.getElementById("studentList");
+
+data.students.forEach(student => {
+
+let item = document.createElement("li");
+
+item.textContent =
+student.id + " - " +
+student.name + " (" +
+student.course + ")";
+
+list.appendChild(item);
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
